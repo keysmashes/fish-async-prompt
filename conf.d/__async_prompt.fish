@@ -66,9 +66,9 @@ end
 
 set -g __async_prompt_last_pipestatus 0
 function __async_prompt_keep_last_pipestatus --on-event fish_postexec
-    __async_prompt_log "__async_prompt_setup_on_startup" "Setup complete"
+    set -g __async_prompt_last_pipestatus $pipestatus # this MUST remain the first line of this function
 
-    set -g __async_prompt_last_pipestatus $pipestatus
+    __async_prompt_log "__async_prompt_keep_last_pipestatus" "Remembering pipestatus: $__async_prompt_last_pipestatus"
 end
 
 
@@ -97,8 +97,6 @@ and set async_prompt_on_variable fish_bind_mode PWD
 # result of the async prompt.
 function __async_prompt_fire --on-event fish_prompt (for var in $async_prompt_on_variable; printf '%s\n' --on-variable $var; end)
     __async_prompt_log "__async_prompt_fire" "Starting..."
-
-    set -l __async_prompt_last_pipestatus $pipestatus
 
     # Generate the sync and async prompts for each function (fish_prompt,
     # fish_right_prompt, etc.)
